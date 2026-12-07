@@ -1,128 +1,138 @@
-# VisionTrack AI: Interactive YOLO Object Counting Suite
+# VisionTrack AI — Interactive YOLO Object Counting Suite
 
-**VisionTrack AI** is an end-to-end computer vision web platform engineered for real-time object detection, multi-object tracking (MOT), and interactive bidirectional line-crossing counting.
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
----
-
-## 🚀 Key Features
-
-1. **Dynamic YOLO Weights Management:**
-   - Pre-warmed default model (`yolov8n.pt` / `yolov8n.onnx`).
-   - Dynamic file upload for custom PyTorch weights (`.pt`) and ONNX models (`.onnx`).
-   - Automated taxonomy & class metadata extraction.
-
-2. **Selective Taxonomy Filtering:**
-   - Real-time search and filter through COCO or custom dataset class taxonomies.
-   - Quick one-click category presets (Vehicles, Pedestrians, Animals).
-
-3. **Dual Ingestion Engine:**
-   - **Mode A (Prerecorded Video):** Ingest MP4, MOV, AVI, or MKV files, or generate instant demo simulation video.
-   - **Mode B (Live Feeds):** Ultra-low-latency RTSP, HLS, or device webcam (`0`) stream ingestion with `FreshFrameStream` buffer-drop queue.
-
-4. **Interactive Line Canvas Overlay:**
-   - Real-time geometric line placement over Frame 0 snapshot.
-   - **Continuous Rotational Slider** ($\theta \in [0^\circ, 360^\circ]$) & direct endpoint handle dragging.
-   - **Length Slider** ($L$) and pivot center translation ($X_c, Y_c$).
-   - Quick alignment presets (Horizontal, Vertical, 45° Diagonal, 135° Diagonal).
-   - Clear visual arrows indicating the normal direction (`IN`) and opposite normal (`OUT`).
-
-5. **Multi-Object Tracking (MOT) & Roboflow LineZone:**
-   - ByteTrack IoU association engine with persistent `tracker_id` assignment.
-   - Bidirectional crossing detection via `supervision.LineZone`.
-   - Visual bounding box annotators, label annotators, and trajectory trail rendering.
-
-6. **Real-Time Telemetry & Output:**
-   - WebSocket streaming (`/ws/telemetry/{session_id}`) delivering instant FPS, active tracks, IN count, OUT count, and total crossings.
-   - Real-time MJPEG live stream pipeline (`multipart/x-mixed-replace`).
-   - Asynchronous batch video processor rendering annotated MP4 videos with direct browser playback and download.
+**VisionTrack AI** is an end-to-end computer vision web platform for real-time object detection, multi-object tracking (MOT), and interactive bidirectional line-crossing counting across both pre-recorded video files and live camera/RTSP streams.
 
 ---
 
-## 🛠️ System Architecture
+## Key Features
+
+- **Dynamic Model & Taxonomy Management:** Pre-warmed default YOLOv8n model (`yolov8n.onnx` / `yolov8n.pt`) with support for uploading custom `.pt` or `.onnx` weights and inspecting class taxonomies.
+- **Selective Class Filtering:** Searchable class checklist with one-click presets (Vehicles, Pedestrians) to track only target object categories.
+- **Dual Media Ingestion:**
+  - **Pre-recorded Video:** Upload `.mp4`, `.mov`, `.avi`, or `.mkv` files (or generate a synthetic demo clip) for asynchronous batch processing and annotated MP4 export.
+  - **Live Streams:** Connect RTSP, HLS, or local webcam (`0`) feeds using `FreshFrameStream` to drop stale frames and minimize latency.
+- **Interactive Counting Line Canvas:** Drag either endpoint independently, translate the line by its center handle, adjust rotation/length sliders, or flip `IN` / `OUT` crossing directions with visual normal arrows.
+- **MOT & Bidirectional Counting:** Velocity-aware IoU + center-distance tracking (`SimpleByteTracker`) paired with Roboflow `supervision.LineZone` for `IN`, `OUT`, and `Total` crossing counts.
+- **Live Telemetry:** Real-time WebSocket updates (`/ws/telemetry/{session_id}`) broadcasting FPS, active tracks, and directional counts alongside an MJPEG video stream.
+
+---
+
+## System Architecture
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
 │                        Frontend Layer (React / Vite)                   │
-│                                                                        │
-│   ┌────────────────────┐   ┌────────────────────┐   ┌──────────────┐   │
-│   │ Model/Class Picker │   │ Interactive Canvas │   │ Live Display │   │
-│   │ (Upload & Select)  │   │  (Line Transform)  │   │ & Tally Card │   │
-│   └─────────┬──────────┘   └─────────┬──────────┘   └───────▲──────┘   │
-└─────────────┼────────────────────────┼──────────────────────┼──────────┘
-              │ HTTP POST (Weights)    │ HTTP POST (Coords)   │ MJPEG / WS
-              ▼                        ▼                      │
-┌─────────────────────────────────────────────────────────────┼──────────┐
-│                   API & Orchestration Layer (FastAPI)       │          │
-│                                                                        │
-│   ┌───────────────────────┐       ┌─────────────────────────┴──────┐   │
-│   │ Dynamic Model Manager │       │ Stream & Pipeline Controller   │   │
-│   │ - Weights validation  │       │ - RTSP / MP4 ingestion         │   │
-│   │ - Class extraction    │       │ - WebSocket tally broadcast    │   │
-│   └───────────┬───────────┘       └─────────────────┬──────────────┘   │
-└───────────────┼─────────────────────────────────────┼──────────────────┘
-                │ Loaded YOLO Engine                  │ Frames
-                ▼                                     ▼
+│   Model/Class Picker  │  Interactive Line Canvas  │  Live Tally & Feed │
+└────────────┬──────────────────────┬───────────────────────▲────────────┘
+             │ HTTP POST            │ HTTP POST             │ MJPEG / WS
+             ▼                      ▼                       │
+┌────────────────────────────────────────────────────────────────────────┐
+│                   API & Orchestration Layer (FastAPI)                  │
+│   Dynamic Model Manager    │    Stream & Batch Pipeline Controller     │
+└────────────┬───────────────┴──────────────────────┬────────────────────┘
+             ▼                                      ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │                      Computer Vision Core Engine                       │
-│                                                                        │
-│   ┌───────────────────┐    ┌─────────────────────┐   ┌─────────────┐   │
-│   │ Ultralytics YOLO  ├───►│ ByteTrack / BoT-SORT├──►│ Supervision │   │
-│   │ Inference Engine  │    │ Track ID Assignment │   │  LineZone   │   │
-│   └───────────────────┘    └─────────────────────┘   └─────────────┘   │
+│   ONNX Runtime (YOLO)  ──►  SimpleByteTracker  ──►  Supervision        │
+│                                                     LineZone           │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 📦 Getting Started
+## Project Structure
 
-### 1. Requirements
-- Python 3.10+
-- Node.js 18+ (for frontend development)
+```text
+├── backend/
+│   ├── core/
+│   │   ├── model_manager.py     # Weight loading, taxonomy extraction, ONNX inference
+│   │   ├── stream_reader.py     # Threaded FreshFrameStream (RTSP / HLS / Webcam)
+│   │   ├── tracker.py           # Velocity-aware MOT & Supervision LineZone pipeline
+│   │   └── video_processor.py   # Asynchronous batch video processing
+│   ├── models/                  # Default & uploaded model weights
+│   ├── main.py                  # FastAPI routes, MJPEG stream, WebSocket telemetry
+│   └── requirements.txt         # Python dependencies
+├── frontend/
+│   ├── src/
+│   │   ├── components/          # Canvas, ModelSelector, ClassFilter, Players, Tally
+│   │   └── App.jsx              # Main application state & layout
+│   ├── package.json
+│   └── vite.config.js
+├── run_app.py                   # Single-process launcher (API + built frontend)
+├── start.bat                    # Windows full-stack launcher (Backend + Frontend)
+├── stop.bat                     # Windows full-stack shutdown script
+├── LICENSE
+└── README.md
+```
 
-### 2. Launching with Batch Scripts (Windows)
-Double-click or run from command line:
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Python** 3.10+
+- **Node.js** 18+ (for the Vite frontend dev server)
+
+### 1. Install Dependencies
+
+```bash
+pip install -r backend/requirements.txt
+
+cd frontend
+npm install
+cd ..
+```
+
+### 2. Run the Application
+
+#### Option A: Windows Batch Scripts (Full Stack)
+Double-click `start.bat` or run from a terminal:
+
 ```cmd
 start.bat
 ```
-- Automatically terminates any previous stale process on port 8000.
-- Launches the FastAPI backend server with Uvicorn.
-- Serves the production React UI and automatically opens [http://localhost:8000/app/](http://localhost:8000/app/) in your browser.
 
-To stop the server at any time, run:
+- Starts the FastAPI backend on `http://localhost:8000`
+- Starts the React/Vite frontend on `http://localhost:5173`
+- Automatically opens the Web UI in your browser
+
+To stop both servers cleanly:
+
 ```cmd
 stop.bat
 ```
 
-### 3. Launching via Python directly
+#### Option B: Single Python Launcher
 ```bash
 python run_app.py
 ```
-This runs the server on `http://localhost:8000/app/` with API documentation at `http://localhost:8000/docs`.
-
-### 3. Frontend Development Server (Optional)
-If you wish to modify the React frontend with Vite Hot Module Reloading:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Open `http://localhost:5173` in your browser. All API and WebSocket calls are automatically proxied to `http://localhost:8000`.
 
 ---
 
-## 🔌 API Endpoints Reference
+## API Reference
 
 | Endpoint | Method | Description |
-|---|---|---|
-| `/api/models/default` | `GET` | Retrieves pre-warmed default model metadata & class taxonomy |
-| `/api/models/upload` | `POST` | Uploads `.pt` or `.onnx` custom weights and extracts class taxonomy |
-| `/api/models/list` | `GET` | Lists all cached & active models |
-| `/api/media/upload` | `POST` | Uploads video and returns Frame 0 snapshot URL & dimensions |
-| `/api/media/generate-demo` | `POST` | Generates synthetic traffic simulation for instant testing |
-| `/api/stream/init` | `POST` | Validates RTSP / HLS / Webcam feed and retrieves initial snapshot |
-| `/api/stream/live` | `GET` | Real-time MJPEG video stream with dynamic MOT & LineZone annotations |
-| `/api/process/video` | `POST` | Triggers background video tracking and rendering |
-| `/api/process/status/{task_id}` | `GET` | Retrieves real-time batch video processing status and progress |
-| `/ws/telemetry/{session_id}` | `WebSocket` | Real-time JSON telemetry stream (FPS, IN count, OUT count, tracks) |
+| :--- | :--- | :--- |
+| `/api/health` | `GET` | Server health check |
+| `/api/models/default` | `GET` | Get default YOLO model metadata and classes |
+| `/api/models/upload` | `POST` | Upload custom `.pt` or `.onnx` weights |
+| `/api/models/list` | `GET` | List loaded/cached models |
+| `/api/media/upload` | `POST` | Upload video and extract Frame 0 snapshot |
+| `/api/media/generate-demo` | `POST` | Generate a synthetic test video |
+| `/api/stream/init` | `POST` | Validate RTSP/HLS/webcam source and grab snapshot |
+| `/api/stream/live` | `GET` | Live annotated MJPEG stream (`multipart/x-mixed-replace`) |
+| `/api/process/video` | `POST` | Start asynchronous batch video processing |
+| `/api/process/status/{task_id}` | `GET` | Poll batch processing progress and counts |
+| `/ws/telemetry/{session_id}` | `WS` | Real-time JSON telemetry (`fps`, `in_count`, `out_count`, `active_tracks`) |
 
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
