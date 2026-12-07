@@ -201,61 +201,55 @@ export default function InteractiveCanvas({
   };
 
   return (
-    <div className="bg-slate-900/80 rounded-2xl border border-slate-800 p-5 shadow-xl space-y-4">
+    <div className="bg-zinc-900/50 rounded-lg border border-zinc-800 p-4 space-y-3">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-            <Compass className="w-4 h-4" />
-          </div>
-          <div>
-            <h3 className="font-semibold text-sm text-slate-100">4. Interactive Counting Line Canvas</h3>
-            <p className="text-xs text-slate-400">
-              Drag either endpoint independently, drag center to move, or flip IN / OUT sides
-            </p>
-          </div>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 className="font-medium text-xs uppercase tracking-wider text-zinc-300">Counting Line</h3>
+          <p className="text-[11px] text-zinc-500">
+            Drag either endpoint independently, drag center to move, or flip IN / OUT
+          </p>
         </div>
 
         {/* Preset & Flip buttons */}
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
           <button
             type="button"
             onClick={flipDirection}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 font-medium transition-colors mr-1"
+            className="flex items-center gap-1 px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-medium transition-colors mr-1"
             title="Swap which side is IN and which side is OUT"
           >
-            <ArrowLeftRight className="w-3.5 h-3.5" />
-            <span>Flip IN / OUT</span>
+            <ArrowLeftRight className="w-3 h-3" />
+            <span>Flip IN/OUT</span>
           </button>
 
-          <span className="text-[11px] text-slate-500 mr-1">Presets:</span>
           <button
             type="button"
             onClick={() => applyPreset('horizontal')}
-            className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors"
+            className="px-2 py-1 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 transition-colors"
           >
             Horizontal
           </button>
           <button
             type="button"
             onClick={() => applyPreset('vertical')}
-            className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors"
+            className="px-2 py-1 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 transition-colors"
           >
             Vertical
           </button>
           <button
             type="button"
             onClick={() => applyPreset('diagonal45')}
-            className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors"
+            className="px-2 py-1 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 transition-colors"
           >
-            Diagonal 45°
+            45°
           </button>
           <button
             type="button"
             onClick={() => applyPreset('diagonal135')}
-            className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors"
+            className="px-2 py-1 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 transition-colors"
           >
-            Diagonal 135°
+            135°
           </button>
         </div>
       </div>

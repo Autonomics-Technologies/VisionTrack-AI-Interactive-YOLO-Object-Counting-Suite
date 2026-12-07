@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Filter, Search, CheckSquare, Square, Check, Layers } from 'lucide-react';
+import { Search } from 'lucide-react';
 
 export default function ClassFilter({ classes = {}, selectedClasses, onSelectionChange }) {
   const [search, setSearch] = useState('');
@@ -25,14 +25,8 @@ export default function ClassFilter({ classes = {}, selectedClasses, onSelection
     }
   };
 
-  const selectAll = () => {
-    onSelectionChange(classList.map(c => c.id));
-  };
-
-  const clearAll = () => {
-    onSelectionChange([]);
-  };
-
+  const selectAll = () => onSelectionChange(classList.map(c => c.id));
+  const clearAll = () => onSelectionChange([]);
   const selectPreset = (names) => {
     const ids = classList
       .filter(c => names.some(n => c.name.toLowerCase().includes(n)))
@@ -43,65 +37,55 @@ export default function ClassFilter({ classes = {}, selectedClasses, onSelection
   const isAllSelected = selectedClasses.length === classList.length && classList.length > 0;
 
   return (
-    <div className="bg-slate-900/80 rounded-2xl border border-slate-800 p-5 shadow-xl">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-        <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-            <Filter className="w-4 h-4" />
-          </div>
-          <div>
-            <h3 className="font-semibold text-sm text-slate-100">2. Target Classes Taxonomy</h3>
-            <p className="text-xs text-slate-400">
-              {selectedClasses.length === 0
-                ? "No classes selected (tracking disabled)"
-                : selectedClasses.length === classList.length
-                ? `Tracking all ${classList.length} classes`
-                : `Tracking ${selectedClasses.length} of ${classList.length} classes`}
-            </p>
-          </div>
-        </div>
-
-        {/* Quick actions */}
-        <div className="flex items-center gap-2 text-xs">
-          <button
-            type="button"
-            onClick={isAllSelected ? clearAll : selectAll}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors"
-          >
-            {isAllSelected ? 'Deselect All' : 'Select All'}
-          </button>
-          <button
-            type="button"
-            onClick={() => selectPreset(['car', 'truck', 'bus', 'motorcycle', 'bicycle'])}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors"
-          >
-            Vehicles
-          </button>
-          <button
-            type="button"
-            onClick={() => selectPreset(['person'])}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors"
-          >
-            Pedestrians
-          </button>
-        </div>
+    <div className="space-y-2.5">
+      <div className="flex items-center justify-between">
+        <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+          Target Classes
+        </span>
+        <span className="text-[11px] font-mono text-zinc-500">
+          {selectedClasses.length}/{classList.length}
+        </span>
       </div>
 
-      {/* Search Input */}
-      <div className="relative mb-3">
-        <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+      {/* Quick Presets */}
+      <div className="flex items-center gap-1.5 text-[11px]">
+        <button
+          type="button"
+          onClick={isAllSelected ? clearAll : selectAll}
+          className="px-2 py-1 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 transition-colors"
+        >
+          {isAllSelected ? 'None' : 'All'}
+        </button>
+        <button
+          type="button"
+          onClick={() => selectPreset(['car', 'truck', 'bus', 'motorcycle', 'bicycle'])}
+          className="px-2 py-1 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 transition-colors"
+        >
+          Vehicles
+        </button>
+        <button
+          type="button"
+          onClick={() => selectPreset(['person'])}
+          className="px-2 py-1 rounded bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 transition-colors"
+        >
+          People
+        </button>
+      </div>
+
+      {/* Search */}
+      <div className="relative">
+        <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Filter classes (e.g. car, person, bottle)..."
-          className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500/60 focus:ring-1 focus:ring-indigo-500/30"
+          placeholder="Filter classes..."
+          className="w-full bg-zinc-900 border border-zinc-800 rounded-md pl-8 pr-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-zinc-600"
         />
       </div>
 
-      {/* Class Tag Chips Grid */}
-      <div className="max-h-44 overflow-y-auto pr-1 flex flex-wrap gap-1.5">
+      {/* Chips */}
+      <div className="max-h-40 overflow-y-auto pr-1 flex flex-wrap gap-1">
         {filteredList.map((c) => {
           const isSelected = selectedClasses.includes(c.id);
           return (
@@ -109,25 +93,19 @@ export default function ClassFilter({ classes = {}, selectedClasses, onSelection
               key={c.id}
               type="button"
               onClick={() => toggleClass(c.id)}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
+              className={`px-2 py-1 rounded text-[11px] font-medium transition-colors border ${
                 isSelected
-                  ? 'bg-indigo-600/30 border border-indigo-500 text-indigo-200 shadow-sm shadow-indigo-500/20'
-                  : 'bg-slate-800/40 border border-slate-700/60 text-slate-400 hover:border-slate-600 hover:text-slate-300'
+                  ? 'bg-zinc-100 text-zinc-950 border-zinc-100'
+                  : 'bg-zinc-900/60 text-zinc-400 border-zinc-800 hover:border-zinc-700 hover:text-zinc-200'
               }`}
             >
-              <span className={`w-3.5 h-3.5 rounded flex items-center justify-center text-[10px] ${
-                isSelected ? 'bg-indigo-500 text-white' : 'border border-slate-600'
-              }`}>
-                {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
-              </span>
-              <span>{c.name}</span>
-              <span className="text-[10px] opacity-40 font-mono">#{c.id}</span>
+              {c.name}
             </button>
           );
         })}
 
         {filteredList.length === 0 && (
-          <p className="text-xs text-slate-500 py-4 text-center w-full">
+          <p className="text-[11px] text-zinc-500 py-3 text-center w-full">
             No classes match "{search}"
           </p>
         )}
@@ -135,4 +113,3 @@ export default function ClassFilter({ classes = {}, selectedClasses, onSelection
     </div>
   );
 }
-

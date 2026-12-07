@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowUpRight, ArrowDownRight, Hash, Activity, Compass } from 'lucide-react';
 
 export default function TelemetryScoreboard({ telemetry }) {
   const {
@@ -10,80 +9,34 @@ export default function TelemetryScoreboard({ telemetry }) {
     active_tracks = 0
   } = telemetry || {};
 
+  const metrics = [
+    { label: 'In', value: in_count, dot: 'bg-emerald-500', valueClass: 'text-zinc-100' },
+    { label: 'Out', value: out_count, dot: 'bg-rose-500', valueClass: 'text-zinc-100' },
+    { label: 'Total', value: total_count, dot: 'bg-blue-500', valueClass: 'text-zinc-100' },
+    { label: 'Active Tracks', value: active_tracks, dot: 'bg-zinc-400', valueClass: 'text-zinc-100' },
+    {
+      label: 'FPS',
+      value: fps.toFixed(1),
+      dot: fps >= 15 ? 'bg-emerald-500' : 'bg-amber-500',
+      valueClass: 'text-zinc-200'
+    }
+  ];
+
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-      {/* IN Count */}
-      <div className="bg-slate-900/90 rounded-2xl border border-emerald-500/30 p-4 relative overflow-hidden shadow-lg glow-emerald">
-        <div className="flex items-center justify-between text-emerald-400 mb-1">
-          <span className="text-xs font-bold uppercase tracking-wider">In Count</span>
-          <div className="p-1 rounded bg-emerald-500/10 border border-emerald-500/20">
-            <ArrowUpRight className="w-4 h-4" />
+    <div className="grid grid-cols-2 sm:grid-cols-5 bg-zinc-900/70 border border-zinc-800 rounded-lg divide-y sm:divide-y-0 sm:divide-x divide-zinc-800">
+      {metrics.map((m) => (
+        <div key={m.label} className="px-4 py-2.5 flex items-center justify-between sm:block">
+          <div className="flex items-center gap-1.5">
+            <span className={`w-1.5 h-1.5 rounded-full ${m.dot}`} />
+            <span className="text-[11px] font-medium uppercase tracking-wider text-zinc-400">
+              {m.label}
+            </span>
+          </div>
+          <div className={`text-xl font-semibold font-mono tabular-nums sm:mt-0.5 ${m.valueClass}`}>
+            {m.value}
           </div>
         </div>
-        <div className="text-3xl font-extrabold font-mono text-emerald-300">
-          {in_count}
-        </div>
-        <p className="text-[10px] text-slate-400 mt-1">Normal Direction</p>
-      </div>
-
-      {/* OUT Count */}
-      <div className="bg-slate-900/90 rounded-2xl border border-rose-500/30 p-4 relative overflow-hidden shadow-lg glow-amber">
-        <div className="flex items-center justify-between text-rose-400 mb-1">
-          <span className="text-xs font-bold uppercase tracking-wider">Out Count</span>
-          <div className="p-1 rounded bg-rose-500/10 border border-rose-500/20">
-            <ArrowDownRight className="w-4 h-4" />
-          </div>
-        </div>
-        <div className="text-3xl font-extrabold font-mono text-rose-300">
-          {out_count}
-        </div>
-        <p className="text-[10px] text-slate-400 mt-1">Opposite Normal</p>
-      </div>
-
-      {/* TOTAL Count */}
-      <div className="bg-slate-900/90 rounded-2xl border border-indigo-500/30 p-4 relative overflow-hidden shadow-lg glow-indigo">
-        <div className="flex items-center justify-between text-indigo-400 mb-1">
-          <span className="text-xs font-bold uppercase tracking-wider">Total Crossings</span>
-          <div className="p-1 rounded bg-indigo-500/10 border border-indigo-500/20">
-            <Hash className="w-4 h-4" />
-          </div>
-        </div>
-        <div className="text-3xl font-extrabold font-mono text-indigo-300">
-          {total_count}
-        </div>
-        <p className="text-[10px] text-slate-400 mt-1">Sum Total</p>
-      </div>
-
-      {/* Active Tracks (MOT) */}
-      <div className="bg-slate-900/90 rounded-2xl border border-cyan-500/30 p-4 relative overflow-hidden shadow-lg">
-        <div className="flex items-center justify-between text-cyan-400 mb-1">
-          <span className="text-xs font-bold uppercase tracking-wider">Active Tracks</span>
-          <div className="p-1 rounded bg-cyan-500/10 border border-cyan-500/20">
-            <Compass className="w-4 h-4" />
-          </div>
-        </div>
-        <div className="text-3xl font-extrabold font-mono text-cyan-300">
-          {active_tracks}
-        </div>
-        <p className="text-[10px] text-slate-400 mt-1">Current MOT IDs</p>
-      </div>
-
-      {/* Live FPS */}
-      <div className="col-span-2 sm:col-span-1 bg-slate-900/90 rounded-2xl border border-slate-800 p-4 relative overflow-hidden shadow-lg">
-        <div className="flex items-center justify-between text-slate-400 mb-1">
-          <span className="text-xs font-bold uppercase tracking-wider">FPS</span>
-          <div className="p-1 rounded bg-slate-800 border border-slate-700">
-            <Activity className="w-4 h-4 text-slate-300" />
-          </div>
-        </div>
-        <div className={`text-3xl font-extrabold font-mono ${
-          fps >= 22 ? 'text-emerald-400' : fps >= 12 ? 'text-amber-400' : 'text-slate-200'
-        }`}>
-          {fps.toFixed(1)}
-        </div>
-        <p className="text-[10px] text-slate-400 mt-1">Inference Rate</p>
-      </div>
+      ))}
     </div>
   );
 }
-

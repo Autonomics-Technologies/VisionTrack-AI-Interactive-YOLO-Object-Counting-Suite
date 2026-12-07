@@ -83,12 +83,12 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col">
+    <div className="min-h-screen bg-zinc-950 flex flex-col">
       <Navbar backendOnline={backendOnline} activeModel={activeModel} />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-        {/* Top Controls Grid: Model, Classes, and Media Ingestion */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-[330px_1fr] gap-5 items-start">
+        {/* Left Configuration Sidebar */}
+        <aside className="bg-zinc-900/50 border border-zinc-800 rounded-lg p-4 space-y-5 lg:sticky lg:top-16">
           <ModelSelector
             activeModel={activeModel}
             onModelChange={(newModel) => {
@@ -99,119 +99,112 @@ export default function App() {
             setLoading={setLoading}
           />
 
-          <ClassFilter
-            classes={activeModel?.classes || {}}
-            selectedClasses={selectedClasses}
-            onSelectionChange={setSelectedClasses}
-          />
+          <div className="border-t border-zinc-800/80 pt-4">
+            <MediaSourceSelector
+              onMediaLoaded={handleMediaLoaded}
+              loading={loading}
+              setLoading={setLoading}
+            />
+          </div>
 
-          <MediaSourceSelector
-            onMediaLoaded={handleMediaLoaded}
-            loading={loading}
-            setLoading={setLoading}
-          />
-        </div>
+          <div className="border-t border-zinc-800/80 pt-4">
+            <ClassFilter
+              classes={activeModel?.classes || {}}
+              selectedClasses={selectedClasses}
+              onSelectionChange={setSelectedClasses}
+            />
+          </div>
+        </aside>
 
-        {/* Live Scoreboard Telemetry Card */}
-        <TelemetryScoreboard telemetry={telemetry} />
+        {/* Right Primary Workspace */}
+        <section className="space-y-4 min-w-0">
+          {/* Live Scoreboard Telemetry Strip */}
+          <TelemetryScoreboard telemetry={telemetry} />
 
-        {/* Main Work Area: Threshold Configuration vs Live Tracking Execution */}
-        {mediaInfo && (
-          <div className="space-y-4">
-            {/* View Switcher Pill */}
-            <div className="flex items-center justify-between bg-slate-900/60 p-2 rounded-2xl border border-slate-800">
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setViewMode('configure')}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
-                    viewMode === 'configure'
-                      ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                      : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  <Settings2 className="w-4 h-4" />
-                  <span>Configure Counting Line</span>
-                </button>
+          {mediaInfo ? (
+            <div className="space-y-3">
+              {/* Workspace Toolbar */}
+              <div className="flex items-center justify-between bg-zinc-900/70 p-1.5 rounded-lg border border-zinc-800">
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('configure')}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                      viewMode === 'configure'
+                        ? 'bg-zinc-800 text-zinc-100 border border-zinc-700'
+                        : 'text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    <Settings2 className="w-3.5 h-3.5" />
+                    <span>Configure Line</span>
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={() => setViewMode('execute')}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
-                    viewMode === 'execute'
-                      ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
-                      : 'text-slate-400 hover:text-slate-200'
-                  }`}
-                >
-                  <Play className="w-4 h-4 fill-current" />
-                  <span>Run Tracking & Live Counting</span>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('execute')}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                      viewMode === 'execute'
+                        ? 'bg-zinc-100 text-zinc-950 font-semibold'
+                        : 'text-zinc-400 hover:text-zinc-200'
+                    }`}
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>Run Tracking</span>
+                  </button>
+                </div>
+
+                <div className="hidden sm:flex items-center gap-2.5 text-[11px] text-zinc-400 px-2.5 font-mono">
+                  <span>{mediaInfo.width}×{mediaInfo.height}</span>
+                  <span className="text-zinc-700">|</span>
+                  <span className="text-zinc-300 truncate max-w-[220px]">
+                    {mediaInfo.sourceName}
+                  </span>
+                </div>
               </div>
 
-              <div className="hidden sm:flex items-center gap-3 text-xs text-slate-400 px-3">
-                <span className="font-mono text-indigo-400">
-                  {mediaInfo.width}×{mediaInfo.height}
-                </span>
-                <span>•</span>
-                <span className="text-slate-300 font-medium truncate max-w-[200px]">
-                  {mediaInfo.sourceName}
-                </span>
-              </div>
-            </div>
-
-            {/* View 1: Interactive Canvas */}
-            {viewMode === 'configure' && (
-              <InteractiveCanvas
-                snapshotUrl={mediaInfo.snapshotUrl}
-                nativeWidth={mediaInfo.width}
-                nativeHeight={mediaInfo.height}
-                lineCoords={lineCoords}
-                onChangeLineCoords={setLineCoords}
-              />
-            )}
-
-            {/* View 2: Live Tracking Execution */}
-            {viewMode === 'execute' && (
-              mediaInfo.isLive ? (
-                <LiveStreamPlayer
-                  streamSourceUrl={mediaInfo.streamUrl}
+              {/* View 1: Interactive Canvas */}
+              {viewMode === 'configure' && (
+                <InteractiveCanvas
+                  snapshotUrl={mediaInfo.snapshotUrl}
+                  nativeWidth={mediaInfo.width}
+                  nativeHeight={mediaInfo.height}
                   lineCoords={lineCoords}
-                  modelId={activeModel?.model_id || 'yolov8n'}
-                  selectedClasses={selectedClasses}
-                  sessionId={sessionId}
-                  onTelemetryUpdate={setTelemetry}
+                  onChangeLineCoords={setLineCoords}
                 />
-              ) : (
-                <BatchVideoPlayer
-                  mediaId={mediaInfo.mediaId}
-                  lineCoords={lineCoords}
-                  modelId={activeModel?.model_id || 'yolov8n'}
-                  selectedClasses={selectedClasses}
-                  onTelemetryUpdate={setTelemetry}
-                />
-              )
-            )}
-          </div>
-        )}
+              )}
 
-        {/* Empty State Banner if no media ingested */}
-        {!mediaInfo && (
-          <div className="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-12 text-center flex flex-col items-center justify-center space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-              <Sparkles className="w-6 h-6" />
+              {/* View 2: Live Tracking Execution */}
+              {viewMode === 'execute' && (
+                mediaInfo.isLive ? (
+                  <LiveStreamPlayer
+                    streamSourceUrl={mediaInfo.streamUrl}
+                    lineCoords={lineCoords}
+                    modelId={activeModel?.model_id || 'yolov8n'}
+                    selectedClasses={selectedClasses}
+                    sessionId={sessionId}
+                    onTelemetryUpdate={setTelemetry}
+                  />
+                ) : (
+                  <BatchVideoPlayer
+                    mediaId={mediaInfo.mediaId}
+                    lineCoords={lineCoords}
+                    modelId={activeModel?.model_id || 'yolov8n'}
+                    selectedClasses={selectedClasses}
+                    onTelemetryUpdate={setTelemetry}
+                  />
+                )
+              )}
             </div>
-            <h3 className="text-base font-semibold text-slate-200">Ready for Ingestion</h3>
-            <p className="text-xs text-slate-400 max-w-md">
-              Upload a video file, click "Try Demo Video" above, or connect an RTSP / Webcam feed to start configuring virtual counting thresholds.
-            </p>
-          </div>
-        )}
+          ) : (
+            <div className="bg-zinc-900/30 border border-zinc-800 rounded-lg h-[420px] flex flex-col items-center justify-center text-center p-8 space-y-2">
+              <p className="text-sm font-medium text-zinc-300">No video source loaded</p>
+              <p className="text-xs text-zinc-500 max-w-sm">
+                Upload a video file, load the demo clip, or connect a live camera/RTSP stream from the left panel to configure the counting line.
+              </p>
+            </div>
+          )}
+        </section>
       </main>
-
-      {/* Footer */}
-      <footer className="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
-        VisionTrack AI • Powered by YOLO, ByteTrack MOT & Roboflow Supervision LineZone
-      </footer>
     </div>
   );
 }
