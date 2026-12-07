@@ -6,18 +6,30 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'monospace'],
+      },
       colors: {
-        brand: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          500: '#6366f1',
-          600: '#4f46e5',
-          700: '#4338ca',
-          900: '#312e81',
+        polar: {
+          950: '#191d24',
+          900: '#202630',
+          800: '#2a3240',
+          700: '#354052',
+        },
+        frost: {
+          100: '#eceff4',
+          200: '#d8dee9',
+          400: '#9aa7b8',
+          500: '#6b7a90',
+        },
+        aurora: {
+          DEFAULT: '#78c28a',
+          soft: '#a3be8c',
+          dark: '#5aa66d',
         }
       }
     },
   },
   plugins: [],
 }
-

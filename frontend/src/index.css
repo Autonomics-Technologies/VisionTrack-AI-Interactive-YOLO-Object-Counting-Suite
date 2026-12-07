@@ -4,23 +4,22 @@
 
 @layer base {
   body {
-    @apply bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-blue-600 selection:text-white;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply bg-polar-950 text-frost-100 font-sans antialiased selection:bg-aurora selection:text-polar-950;
   }
 }
 
-/* Subtle dark scrollbar */
+/* Polar Night scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090b;
+  background: #191d24;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #354052;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #46546b;
 }

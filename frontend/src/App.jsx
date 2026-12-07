@@ -83,12 +83,12 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex flex-col">
+    <div className="min-h-screen bg-polar-950 flex flex-col">
       <Navbar backendOnline={backendOnline} activeModel={activeModel} />
 
       <main className="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-[330px_1fr] gap-5 items-start">
         {/* Left Configuration Sidebar */}
-        <aside className="bg-zinc-900/50 border border-zinc-800 rounded-lg p-4 space-y-5 lg:sticky lg:top-16">
+        <aside className="bg-polar-900/70 border border-polar-700/80 rounded-lg p-4 space-y-5 lg:sticky lg:top-16">
           <ModelSelector
             activeModel={activeModel}
             onModelChange={(newModel) => {
@@ -99,7 +99,7 @@ export default function App() {
             setLoading={setLoading}
           />
 
-          <div className="border-t border-zinc-800/80 pt-4">
+          <div className="border-t border-polar-700/70 pt-4">
             <MediaSourceSelector
               onMediaLoaded={handleMediaLoaded}
               loading={loading}
@@ -107,7 +107,7 @@ export default function App() {
             />
           </div>
 
-          <div className="border-t border-zinc-800/80 pt-4">
+          <div className="border-t border-polar-700/70 pt-4">
             <ClassFilter
               classes={activeModel?.classes || {}}
               selectedClasses={selectedClasses}
@@ -124,15 +124,15 @@ export default function App() {
           {mediaInfo ? (
             <div className="space-y-3">
               {/* Workspace Toolbar */}
-              <div className="flex items-center justify-between bg-zinc-900/70 p-1.5 rounded-lg border border-zinc-800">
+              <div className="flex items-center justify-between bg-polar-900/80 p-1.5 rounded-lg border border-polar-700/80">
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => setViewMode('configure')}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                       viewMode === 'configure'
-                        ? 'bg-zinc-800 text-zinc-100 border border-zinc-700'
-                        : 'text-zinc-400 hover:text-zinc-200'
+                        ? 'bg-polar-800 text-frost-100 border border-polar-700'
+                        : 'text-frost-400 hover:text-frost-200'
                     }`}
                   >
                     <Settings2 className="w-3.5 h-3.5" />
@@ -142,10 +142,10 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setViewMode('execute')}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
                       viewMode === 'execute'
-                        ? 'bg-zinc-100 text-zinc-950 font-semibold'
-                        : 'text-zinc-400 hover:text-zinc-200'
+                        ? 'bg-aurora text-polar-950'
+                        : 'text-frost-400 hover:text-frost-200'
                     }`}
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
@@ -153,10 +153,10 @@ export default function App() {
                   </button>
                 </div>
 
-                <div className="hidden sm:flex items-center gap-2.5 text-[11px] text-zinc-400 px-2.5 font-mono">
+                <div className="hidden sm:flex items-center gap-2.5 text-[11px] text-frost-400 px-2.5 font-mono">
                   <span>{mediaInfo.width}×{mediaInfo.height}</span>
-                  <span className="text-zinc-700">|</span>
-                  <span className="text-zinc-300 truncate max-w-[220px]">
+                  <span className="text-polar-700">|</span>
+                  <span className="text-frost-200 truncate max-w-[220px]">
                     {mediaInfo.sourceName}
                   </span>
                 </div>
@@ -196,9 +196,9 @@ export default function App() {
               )}
             </div>
           ) : (
-            <div className="bg-zinc-900/30 border border-zinc-800 rounded-lg h-[420px] flex flex-col items-center justify-center text-center p-8 space-y-2">
-              <p className="text-sm font-medium text-zinc-300">No video source loaded</p>
-              <p className="text-xs text-zinc-500 max-w-sm">
+            <div className="bg-polar-900/40 border border-polar-700/70 rounded-lg h-[420px] flex flex-col items-center justify-center text-center p-8 space-y-2">
+              <p className="text-sm font-medium text-frost-200">No video source loaded</p>
+              <p className="text-xs text-frost-500 max-w-sm">
                 Upload a video file, load the demo clip, or connect a live camera/RTSP stream from the left panel to configure the counting line.
               </p>
             </div>

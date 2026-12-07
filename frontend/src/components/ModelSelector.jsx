@@ -63,11 +63,11 @@ export default function ModelSelector({ activeModel, onModelChange, setLoading }
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+        <span className="text-xs font-semibold uppercase tracking-wider text-frost-400">
           Model Weights
         </span>
         {activeModel && (
-          <span className="text-[11px] font-mono text-zinc-400">
+          <span className="text-[11px] font-mono text-frost-500">
             {activeModel.total_classes} classes
           </span>
         )}
@@ -79,15 +79,15 @@ export default function ModelSelector({ activeModel, onModelChange, setLoading }
           onClick={loadDefaultModel}
           className={`text-left px-3 py-2 rounded-lg border text-xs transition-colors flex items-center justify-between ${
             activeModel?.is_default
-              ? 'bg-zinc-800 border-zinc-600 text-zinc-100'
-              : 'bg-zinc-900/60 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+              ? 'bg-polar-800 border-aurora/60 text-frost-100'
+              : 'bg-polar-950/60 border-polar-700/70 text-frost-400 hover:border-polar-700 hover:text-frost-200'
           }`}
         >
           <div>
             <div className="font-medium">YOLOv8n</div>
-            <div className="text-[10px] text-zinc-500 font-mono">Default</div>
+            <div className="text-[10px] text-frost-500 font-mono">Default</div>
           </div>
-          {activeModel?.is_default && <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />}
+          {activeModel?.is_default && <Check className="w-3.5 h-3.5 text-aurora shrink-0" />}
         </button>
 
         <button
@@ -99,10 +99,10 @@ export default function ModelSelector({ activeModel, onModelChange, setLoading }
           onClick={() => fileInputRef.current?.click()}
           className={`text-left px-3 py-2 rounded-lg border text-xs transition-colors flex items-center justify-between ${
             dragActive
-              ? 'bg-blue-950/30 border-blue-500 text-blue-200'
+              ? 'bg-aurora/10 border-aurora text-frost-100'
               : activeModel && !activeModel.is_default
-              ? 'bg-zinc-800 border-zinc-600 text-zinc-100'
-              : 'bg-zinc-900/60 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
+              ? 'bg-polar-800 border-aurora/60 text-frost-100'
+              : 'bg-polar-950/60 border-polar-700/70 text-frost-400 hover:border-polar-700 hover:text-frost-200'
           }`}
         >
           <input
@@ -116,9 +116,9 @@ export default function ModelSelector({ activeModel, onModelChange, setLoading }
             <div className="font-medium truncate">
               {activeModel && !activeModel.is_default ? activeModel.model_name : 'Custom'}
             </div>
-            <div className="text-[10px] text-zinc-500 font-mono">.pt / .onnx</div>
+            <div className="text-[10px] text-frost-500 font-mono">.pt / .onnx</div>
           </div>
-          <Upload className="w-3.5 h-3.5 text-zinc-400 shrink-0 ml-1" />
+          <Upload className="w-3.5 h-3.5 text-frost-400 shrink-0 ml-1" />
         </button>
       </div>
 
