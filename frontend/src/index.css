@@ -4,7 +4,7 @@
 
 @layer base {
   body {
-    @apply bg-polar-950 text-frost-100 font-sans antialiased selection:bg-aurora selection:text-polar-950;
+    @apply bg-[#191d24] text-[#eceff4] font-sans antialiased selection:bg-[#78c28a] selection:text-[#191d24];
   }
 }
 
